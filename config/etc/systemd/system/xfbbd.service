@@ -1,0 +1,28 @@
+[Unit]
+Description=F6FBB packet BBS (xfbbd)
+Documentation=https://www.f6fbb.org/
+After=ax25-up.service
+Requires=ax25-up.service
+
+[Service]
+Type=simple
+WorkingDirectory=/usr/local/var/ax25/fbb
+Environment=CONFDIR=/usr/local/etc/ax25/fbb
+Environment=DATADIR=/usr/local/var/ax25/fbb
+Environment=FBBDIR=/usr/local/var/ax25/fbb
+Environment=LIBDIR=/usr/local/lib/fbb
+Environment=SBINDIR=/usr/local/sbin
+Environment=DOSDIR=/usr/local/var/ax25/fbb/fbbdos
+Environment=MAILIN=/usr/local/var/ax25/fbb/mail/mail.in
+Environment=PATH=/usr/local/lib/fbb/tool:/usr/local/sbin:/usr/sbin:/usr/bin:/sbin:/bin
+# xfbbd reads the sysop console from fd 0. Under systemd stdin is /dev/null, whose
+# constant EOF makes xfbbd's select()/read(0) message loop spin at 100% CPU so it
+# never finishes init. Give it a stdin that blocks forever (a fifo nobody writes
+# to) and the console path simply idles while the BBS comes up. This also bypasses
+# the 'fbb' wrapper, whose 'xfbbd -i' precheck hit the very same spin.
+ExecStart=/usr/local/sbin/xfbbd-run.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

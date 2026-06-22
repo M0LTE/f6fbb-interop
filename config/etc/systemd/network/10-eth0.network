@@ -1,0 +1,7 @@
+[Match]
+Name=eth0
+
+[Network]
+# Static address on the f6fbbr0 host bridge (192.168.76.0/24).
+# The AXUDP peer (linbpq, on the host side) is on-link at 192.168.76.1.
+Address=192.168.76.2/24

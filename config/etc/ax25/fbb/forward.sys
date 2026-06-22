@@ -1,0 +1,15 @@
+############################
+# LIST OF FORWARD SCRIPTS  #
+############################
+#
+# No RF forwarding partners are declared by default, so xfbbd starts clean.
+#
+# Inbound B1F forwarding from the test peer (linbpq / pdn-bbs) is ACCEPTED
+# without a partner block here, because fbb.conf sets a permissive 'fbbfwd'
+# (flag 128 "accept only from pre-declared BBS" removed) and FBB auto-detects
+# a connecting station as a BBS from its [SID].
+#
+# To have F6FBB *initiate* B1F forwarding to the peer, add an include such as
+#   < fwd/q0bpq.fwd
+# with a matching connect block. See docs/INTEROP.md.
+#

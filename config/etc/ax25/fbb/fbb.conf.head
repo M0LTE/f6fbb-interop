@@ -1,0 +1,21 @@
+#
+# FBB set-up file -- mandatory header.
+# 50-configure.sh appends fbbopt.conf (with a permissive fbbfwd) to produce
+# the final /usr/local/etc/ax25/fbb/fbb.conf.
+#
+##############################################################
+version = FBB7.0.11
+# Callsign of BBS including full hierarchical route
+callsign = Q0FBB.TEST.TEST.LOCAL
+# SSID of BBS  ->  BBS is reachable as Q0FBB-1
+ssid = 1
+# Qra (Maidenhead) locator of BBS
+qraloc = IO91WM
+# Qth of BBS
+city = Testville
+# First name of SYSOP
+name = Sysop
+# Callsign of SYSOP
+sysop = Q0FBB
+# Local time offset (hours +/- UTC)
+loca = 0

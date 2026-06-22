@@ -1,0 +1,28 @@
+# Kernel config fragment merged on top of x86_64 defconfig.
+# The whole point of pinning 6.18 LTS: in-kernel AX.25 is still present here
+# (removed in 7.1). Everything needed is built-in (=y) so the QEMU guest boots
+# with NO modules and a direct `-kernel bzImage` load.
+
+# --- The amateur-radio / AX.25 packet stack ---
+CONFIG_HAMRADIO=y
+CONFIG_AX25=y
+CONFIG_AX25_DAMA_SLAVE=y
+CONFIG_NETROM=y
+CONFIG_ROSE=y
+# KISS line discipline: kissattach binds ax25ipd's pty -> axN interface
+CONFIG_MKISS=y
+# AF_PACKET, handy for diagnostics (axlisten etc.)
+CONFIG_PACKET=y
+
+# --- Minimal virtio guest so the image boots under QEMU with no initramfs ---
+CONFIG_VIRTIO=y
+CONFIG_VIRTIO_PCI=y
+CONFIG_VIRTIO_BLK=y
+CONFIG_VIRTIO_NET=y
+CONFIG_VIRTIO_CONSOLE=y
+CONFIG_EXT4_FS=y
+CONFIG_SERIAL_8250=y
+CONFIG_SERIAL_8250_CONSOLE=y
+CONFIG_DEVTMPFS=y
+CONFIG_DEVTMPFS_MOUNT=y
+CONFIG_TMPFS=y

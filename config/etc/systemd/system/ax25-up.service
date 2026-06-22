@@ -1,0 +1,15 @@
+[Unit]
+Description=AX.25 AXUDP bring-up (ax25ipd + kissattach -> ax0)
+# Order after networkd brings up eth0, but do NOT wait on network-online
+# (the AXUDP peer is on-link; waiting just stalls boot).
+After=systemd-networkd.service
+Wants=systemd-networkd.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/ax25-up.sh
+ExecStop=/usr/local/sbin/ax25-down.sh
+
+[Install]
+WantedBy=multi-user.target

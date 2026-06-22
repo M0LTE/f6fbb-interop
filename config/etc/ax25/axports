@@ -1,0 +1,4 @@
+# /etc/ax25/axports
+# Port that kissattach binds to the ax25ipd pty -> kernel AX.25 iface ax0.
+# name   callsign    speed  paclen  window  description
+axudp    Q0FBB-7     9600   255     2       AXUDP link to test peers (F6FBB rig)

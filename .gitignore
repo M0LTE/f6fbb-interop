@@ -1,0 +1,14 @@
+work/
+artifacts/
+*.img
+*.qcow2
+*.tar.xz
+*.tar.gz
+*.o
+*.ko
+
+# linbpq writes runtime state into the mounted validator/data; keep only the config
+validator/data/*
+!validator/data/bpq32.cfg
+# stray run logs
+*.log

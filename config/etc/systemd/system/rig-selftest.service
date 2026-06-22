@@ -1,0 +1,12 @@
+[Unit]
+Description=F6FBB rig boot self-test (AXUDP <-> kernel AX.25 <-> xfbbd)
+After=xfbbd.service ax25-up.service
+Wants=xfbbd.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/rig-selftest.sh
+
+[Install]
+WantedBy=multi-user.target
