@@ -1,0 +1,7 @@
+SP Q0PDN < Q0FBB
+F6FBB inbound SELFGREET-PROBE
+This message was seeded on xfbbd via mail.in and forwarded inbound to pdn-bbs over
+real canonical FBB, to exercise pdn-bbs's self-greeting FBB answerer: xfbbd dials
+Q0PDN-1, pdn-bbs answers (emitting its own SID + de-CALL prompt), then receives and
+stores this message through the production InboundMessageReceiver.
+/EX

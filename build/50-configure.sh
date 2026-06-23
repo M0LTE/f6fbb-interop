@@ -23,12 +23,38 @@ echo ">> installing FBB port.sys / forward.sys"
 sudo install -m644 "$CFG/etc/ax25/fbb/port.sys"    "$ROOTFS/usr/local/etc/ax25/fbb/port.sys"
 sudo install -m644 "$CFG/etc/ax25/fbb/forward.sys" "$ROOTFS/usr/local/etc/ax25/fbb/forward.sys"
 
+echo ">> registering Q0PDN in bbs.sys (a forward partner must be in BOTH forward.sys AND bbs.sys:"
+echo ">>   its bbs.sys slot IS the BBS number that keys the per-message forward bit + the dial scan,"
+echo ">>   num_bbs() in src/fwdovl1.c -- without it the partner routes but is never dialled."
+echo ">>   community knowledge: groups.io/g/bpq32. Idempotent: only fills the empty slot 02.)"
+if sudo test -f "$ROOTFS/usr/local/etc/ax25/fbb/bbs.sys"; then
+  sudo sed -i 's/^02 *$/02 Q0PDN/' "$ROOTFS/usr/local/etc/ax25/fbb/bbs.sys"
+fi
+
+echo ">> seeding mail.in (xfbbd imports it, then dials Q0PDN to forward it — drives the inbound lane)"
+sudo install -d "$ROOTFS/usr/local/var/ax25/fbb/mail"
+sudo install -m644 "$CFG/var/ax25/fbb/mail/mail.in.seed" "$ROOTFS/usr/local/var/ax25/fbb/mail/mail.in"
+
 echo ">> generating fbb.conf (mandatory header + permissive fbbopt)"
-# fbb.conf = header + fbbopt.conf, with fbbfwd flag 128 ("accept forwarding
-# only from pre-declared BBS") removed so inbound B1F from the peer is accepted.
+# fbb.conf = header + fbbopt.conf, with two tweaks applied as it is appended:
+#   * fbbfwd = OK     -- drop flag 128 ("accept forwarding only from a
+#                        pre-declared BBS") so inbound B1F from the peer is accepted.
+#   * mask  = 3632    -- the first-connection mask gains F_BBS (0x0010 = 16; default
+#                        3616 -> 3632). xfbbd greets a caller with the forwarding '>'
+#                        prompt only when its user record carries the BBS flag
+#                        (trait.c accueil() -> BBS(finf.flags)); a new user inherits
+#                        this mask (init_srv.c:465 -> trait.c:629). Without it an
+#                        undeclared caller (e.g. Q0PDN) gets the interactive
+#                        "enter your first name :" path and a connecting BBS, which
+#                        waits for '>', deadlocks. Every station that dials this test
+#                        rig is a forwarding BBS, so flagging all new users is correct
+#                        here. Q0PDN's record is created fresh on first connect (the
+#                        clean inf.sys is reset per image build by 45-fbb-firstinit).
 tmp="$(mktemp)"
 cat "$CFG/etc/ax25/fbb/fbb.conf.head" > "$tmp"
-sed 's/^fbbfwd *=.*/fbbfwd = OK/' "$ROOTFS/usr/local/etc/ax25/fbb/fbbopt.conf" >> "$tmp"
+sed -e 's/^fbbfwd *=.*/fbbfwd = OK/' \
+    -e 's/^mask *=.*/mask = 3632/' \
+    "$ROOTFS/usr/local/etc/ax25/fbb/fbbopt.conf" >> "$tmp"
 sudo install -m644 "$tmp" "$ROOTFS/usr/local/etc/ax25/fbb/fbb.conf"
 rm -f "$tmp"
 

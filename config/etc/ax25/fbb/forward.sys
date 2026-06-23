@@ -2,14 +2,19 @@
 # LIST OF FORWARD SCRIPTS  #
 ############################
 #
-# No RF forwarding partners are declared by default, so xfbbd starts clean.
+# B1F forwarding partner: Q0PDN (the pdn-bbs interop peer). xfbbd dials Q0PDN-1
+# on port 1 (the AXUDP TNC) to deliver any message routed '@ Q0PDN' or addressed
+# to Q0PDN, on the per-port minute schedule (port.sys M/P-Fwd; the interop lane
+# sets 00/01 = attempt every minute). The mail.in seed (installed by
+# build/50-configure.sh) queues one such message at first boot, so xfbbd dials
+# the peer and the peer's SELF-GREETING FBB answerer is exercised against real
+# canonical FBB. Inbound B1F (the peer dials us) is also accepted without a block
+# here, via the permissive 'fbbfwd' in fbb.conf.
 #
-# Inbound B1F forwarding from the test peer (linbpq / pdn-bbs) is ACCEPTED
-# without a partner block here, because fbb.conf sets a permissive 'fbbfwd'
-# (flag 128 "accept only from pre-declared BBS" removed) and FBB auto-detects
-# a connecting station as a BBS from its [SID].
-#
-# To have F6FBB *initiate* B1F forwarding to the peer, add an include such as
-#   < fwd/q0bpq.fwd
-# with a matching connect block. See docs/INTEROP.md.
-#
+A Q0PDN
+P A
+C C Q0PDN-1
+B Q0PDN
+F Q0PDN
+R
+--------
